@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Top 5 beginner-friendly machine learning projects with datasets, folder structures, code, explanations, and deployment guidance." />
+    <title>Top 5 Beginner Machine Learning Projects</title>
+
+    <style>
+        :root {
+            --bg: #07111f;
+            --surface: #0d1b2e;
+            --surface-2: #13243a;
+            --card: rgba(17, 34, 56, 0.9);
+            --text: #eef6ff;
+            --muted: #a9bad0;
+            --primary: #62d6ff;
+            --primary-2: #8b7dff;
+            --success: #4ee0a1;
+            --warning: #ffc86b;
+            --danger: #ff7f96;
+            --border: rgba(255, 255, 255, 0.11);
+            --shadow: 0 22px 70px rgba(0, 0, 0, 0.35);
+            --radius: 22px;
+            --code: #050b14;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(98, 214, 255, 0.12), transparent 30%),
+                radial-gradient(circle at top right, rgba(139, 125, 255, 0.13), transparent 32%),
+                linear-gradient(180deg, #07111f 0%, #081421 55%, #06101c 100%);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+        }
+
+        body.light {
+            --bg: #f3f7fc;
+            --surface: #ffffff;
+            --surface-2: #ecf3fb;
+            --card: rgba(255, 255, 255, 0.96);
+            --text: #0e1a2a;
+            --muted: #5a6b80;
+            --border: rgba(15, 23, 42, 0.12);
+            --shadow: 0 22px 70px rgba(41, 68, 100, 0.14);
+            --code: #101827;
+            background: linear-gradient(180deg, #f4f8fd 0%, #edf4fb 100%);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            background: #06101c;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-card {
+            text-align: center;
+        }
+
+        .loader-ring {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 18px;
+            border: 7px solid rgba(255, 255, 255, 0.14);
+            border-top-color: var(--primary);
+            border-right-color: var(--primary-2);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .progress-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0;
+            z-index: 3000;
+            background: linear-gradient(90deg, var(--primary), var(--primary-2));
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 34px));
+            margin-inline: auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            backdrop-filter: blur(18px);
+            background: rgba(6, 16, 28, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.light .topbar {
+            background: rgba(244, 248, 253, 0.87);
+        }
+
+        .nav {
+            min-height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: #07111f;
+            font-weight: 900;
+            box-shadow: 0 12px 30px rgba(98, 214, 255, 0.25);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.91rem;
+            font-weight: 650;
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .theme-btn {
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            border-radius: 12px;
+            padding: 9px 12px;
+            cursor: pointer;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 750;
+        }
+
+        .hero {
+            padding: 96px 0 72px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            right: -110px;
+            top: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(98, 214, 255, 0.18), transparent 66%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.16fr 0.84fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            gap: 9px;
+            align-items: center;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--primary);
+            background: rgba(98, 214, 255, 0.07);
+            font-size: 0.83rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: Georgia, "Times New Roman", Times, serif;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: clamp(2.45rem, 6vw, 5.5rem);
+            line-height: 0.98;
+            letter-spacing: -0.065em;
+            max-width: 900px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), #b0a4ff, var(--success));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1.08rem;
+            margin-top: 24px;
+            max-width: 720px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 17px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            font-weight: 800;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: #07111f;
+            border: none;
+            box-shadow: 0 16px 35px rgba(98, 214, 255, 0.22);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .hero-panel {
+            position: relative;
+            border: 1px solid var(--border);
+            background: linear-gradient(145deg, rgba(19, 36, 58, 0.95), rgba(9, 22, 38, 0.95));
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 26px;
+            overflow: hidden;
+        }
+
+        body.light .hero-panel {
+            background: linear-gradient(145deg, #ffffff, #edf4fb);
+        }
+
+        .terminal {
+            background: var(--code);
+            border-radius: 18px;
+            padding: 18px;
+            min-height: 285px;
+            color: #dceaff;
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 0.88rem;
+            overflow: hidden;
+        }
+
+        .terminal-head {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .dot:nth-child(1) {
+            background: #ff6f7d;
+        }
+
+        .dot:nth-child(2) {
+            background: #ffd166;
+        }
+
+        .dot:nth-child(3) {
+            background: #45d99b;
+        }
+
+        .terminal-line {
+            margin: 8px 0;
+        }
+
+        .terminal .accent {
+            color: var(--primary);
+        }
+
+        .terminal .ok {
+            color: var(--success);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .stat {
+            padding: 14px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 15px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.35rem;
+            color: var(--primary);
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 0.83rem;
+        }
+
+        section {
+            padding: 78px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.85rem, 4vw, 3rem);
+            letter-spacing: -0.04em;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 650px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        .overview-card {
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(98, 214, 255, 0.45);
+        }
+
+        .overview-card .number {
+            font-size: 0.78rem;
+            color: var(--primary);
+            font-weight: 850;
+            letter-spacing: 0.12em;
+        }
+
+        .overview-card h3 {
+            margin: 10px 0 7px;
+            font-size: 1rem;
+        }
+
+        .overview-card p {
+            color: var(--muted);
+            font-size: 0.89rem;
+        }
+
+        .project {
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            background: var(--card);
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .project-header {
+            padding: 28px;
+            background:
+                linear-gradient(120deg, rgba(98, 214, 255, 0.12), rgba(139, 125, 255, 0.08)),
+                var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .project-kicker {
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 850;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .project-header h3 {
+            font-size: clamp(1.55rem, 3vw, 2.35rem);
+            margin-top: 7px;
+            letter-spacing: -0.035em;
+        }
+
+        .project-header p {
+            color: var(--muted);
+            margin-top: 10px;
+            max-width: 840px;
+        }
+
+        .level {
+            white-space: nowrap;
+            padding: 8px 11px;
+            border-radius: 999px;
+            background: rgba(78, 224, 161, 0.11);
+            border: 1px solid rgba(78, 224, 161, 0.26);
+            color: var(--success);
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .project-body {
+            padding: 28px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .info-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .info-box h4 {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .info-box p,
+        .info-box li {
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 750;
+        }
+
+        .steps {
+            counter-reset: step;
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .step {
+            counter-increment: step;
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+            color: var(--muted);
+        }
+
+        .step::before {
+            content: counter(step);
+            min-width: 31px;
+            height: 31px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            color: #07111f;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            font-weight: 900;
+        }
+
+        .accordion {
+            margin-top: 18px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--surface);
+        }
+
+        .accordion-button {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            padding: 17px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .accordion-button span:last-child {
+            color: var(--primary);
+            font-size: 1.25rem;
+            transition: transform 0.25s ease;
+        }
+
+        .accordion-item.active .accordion-button span:last-child {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            border-top: 0 solid var(--border);
+        }
+
+        .accordion-item.active .accordion-content {
+            border-top-width: 1px;
+        }
+
+        .code-wrap {
+            position: relative;
+            background: var(--code);
+            overflow: auto;
+        }
+
+        pre {
+            margin: 0;
+            min-width: 720px;
+            padding: 22px;
+            color: #dceaff;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            white-space: pre;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 13px;
+            top: 13px;
+            padding: 7px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .folder-tree {
+            font-family: "SFMono-Regular", Consolas, monospace;
+            background: var(--code);
+            color: #dceaff;
+            border-radius: 14px;
+            padding: 18px;
+            white-space: pre;
+            overflow-x: auto;
+            font-size: 0.86rem;
+        }
+
+        .dataset-card {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .dataset-link {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 7px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .check-item {
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .check-item strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .check-item p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 13px;
+        }
+
+        .roadmap-card {
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .roadmap-card span {
+            color: var(--primary);
+            font-size: 0.76rem;
+            font-weight: 850;
+            letter-spacing: 0.12em;
+        }
+
+        .roadmap-card h4 {
+            margin: 7px 0;
+        }
+
+        .roadmap-card p {
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        footer {
+            margin-top: 45px;
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            background: rgba(5, 12, 21, 0.6);
+            text-align: center;
+            color: var(--muted);
+        }
+
+        body.light footer {
+            background: rgba(236, 243, 251, 0.8);
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        .back-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 46px;
+            height: 46px;
+            border: 0;
+            border-radius: 14px;
+            display: none;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: #07111f;
+            cursor: pointer;
+            font-weight: 900;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.22);
+            z-index: 1200;
+        }
+
+        .back-top.show {
+            display: grid;
+        }
+
+        @media (max-width: 980px) {
+
+            .hero-grid,
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .overview-grid,
+            .roadmap {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .checklist {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-panel {
+                max-width: 760px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: min(100% - 22px, 1180px);
+            }
+
+            .hero {
+                padding: 70px 0 54px;
+            }
+
+            .stats,
+            .overview-grid,
+            .roadmap,
+            .checklist {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header,
+            .project-body {
+                padding: 20px;
+            }
+
+            .project-title-row {
+                flex-direction: column;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                letter-spacing: -0.045em;
+            }
+
+            .theme-btn {
+                padding: 8px 10px;
+            }
+
+            pre {
+                font-size: 0.78rem;
+            }
+        }
+
+        @media print {
+
+            .topbar,
+            .loader,
+            .back-top,
+            .hero-actions,
+            .theme-btn,
+            .copy-btn {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .project,
+            .info-box,
+            .overview-card,
+            .check-item,
+            .roadmap-card {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader" id="loader">
+        <div class="loader-card">
+            <div class="loader-ring"></div>
+            <strong>Preparing ML Project Lab...</strong>
+        </div>
+    </div>
+
+    <div class="progress-line" id="progressLine"></div>
+
+    <header class="topbar">
+        <div class="container nav">
+            <a class="brand" href="#home">
+                <span class="brand-mark">ML</span>
+                <span>Project Lab</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#checklist">Checklist</a>
+                <a href="#roadmap">Roadmap</a>
+            </nav>
+
+            <a class="theme-btn home-btn" href="index.html">Home</a>
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Beginner to Industry-Ready</span>
+                    <h1>Top 5 <span class="gradient-text">Machine Learning Projects</span></h1>
+                    <p>
+                        A complete student-friendly guide containing problem statements, datasets,
+                        workflows, folder structures, Python code, evaluation methods, interview
+                        questions, and deployment ideas.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projects">Explore Projects</a>
+                        <button class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+                    </div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="terminal">
+                        <div class="terminal-head">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        </div>
+                        <div class="terminal-line"><span class="accent">$</span> python train.py</div>
+                        <div class="terminal-line">Loading dataset...</div>
+                        <div class="terminal-line">Cleaning missing values...</div>
+                        <div class="terminal-line">Training model...</div>
+                        <div class="terminal-line">Evaluating predictions...</div>
+                        <div class="terminal-line ok">✓ Model saved successfully</div>
+                        <div class="terminal-line ok">✓ API ready for deployment</div>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat"><strong>5</strong><span>Complete projects</span></div>
+                        <div class="stat"><strong>25+</strong><span>Code modules</span></div>
+                        <div class="stat"><strong>100%</strong><span>Responsive design</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Project Overview</span>
+                        <h2>What students will build</h2>
+                    </div>
+                    <p>Each project introduces a different machine-learning problem and a reusable professional
+                        workflow.</p>
+                </div>
+
+                <div class="overview-grid">
+                    <a class="overview-card" href="#project1">
+                        <span class="number">PROJECT 01</span>
+                        <h3>House Price Prediction</h3>
+                        <p>Regression and numerical prediction.</p>
+                    </a>
+                    <a class="overview-card" href="#project2">
+                        <span class="number">PROJECT 02</span>
+                        <h3>Customer Churn</h3>
+                        <p>Classification and business decisions.</p>
+                    </a>
+                    <a class="overview-card" href="#project3">
+                        <span class="number">PROJECT 03</span>
+                        <h3>Spam Detection</h3>
+                        <p>NLP and text classification.</p>
+                    </a>
+                    <a class="overview-card" href="#project4">
+                        <span class="number">PROJECT 04</span>
+                        <h3>Customer Segmentation</h3>
+                        <p>Clustering and customer analytics.</p>
+                    </a>
+                    <a class="overview-card" href="#project5">
+                        <span class="number">PROJECT 05</span>
+                        <h3>Loan Approval</h3>
+                        <p>End-to-end classification application.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Complete Tutorials</span>
+                        <h2>Five beginner-friendly projects</h2>
+                    </div>
+                    <p>Open each file section to view the code. Students can copy the code and create the same folder
+                        structure locally.</p>
+                </div>
+
+                <!-- PROJECT 1 -->
+                <article class="project" id="project1">
+                    <div class="project-header">
+                        <div class="project-title-row">
+                            <div>
+                                <span class="project-kicker">Project 01 · Regression</span>
+                                <h3>House Price Prediction System</h3>
+                                <p>Predict a house price using area, bedrooms, bathrooms, location-related features, and
+                                    property condition.</p>
+                            </div>
+                            <span class="level">Beginner</span>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="two-col">
+                            <div class="info-box">
+                                <h4>Problem statement</h4>
+                                <p>
+                                    Real-estate companies need a consistent method to estimate property prices.
+                                    Build a regression model that learns from historical house data and predicts
+                                    the expected selling price of a new property.
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">Pandas</span>
+                                    <span class="tag">Scikit-learn</span>
+                                    <span class="tag">Linear Regression</span>
+                                    <span class="tag">Random Forest</span>
+                                </div>
+                            </div>
+
+                            <div class="info-box dataset-card">
+                                <h4>Dataset</h4>
+                                <p>Use the Kaggle House Prices dataset or create a simplified CSV with property
+                                    features.</p>
+                                <a class="dataset-link"
+                                    href="https://www.kaggle.com/c/house-prices-advanced-regression-techniques/data"
+                                    target="_blank" rel="noopener">Open dataset source ↗</a>
+                                <p><strong>Target column:</strong> SalePrice</p>
+                                <p><strong>Main metrics:</strong> MAE, RMSE, R²</p>
+                            </div>
+                        </div>
+
+                        <div class="info-box" style="margin-top:18px;">
+                            <h4>How to build it</h4>
+                            <div class="steps">
+                                <div class="step">Load the CSV file and inspect shape, columns, and missing values.
+                                </div>
+                                <div class="step">Select useful numerical and categorical features.</div>
+                                <div class="step">Create preprocessing pipelines for missing values and one-hot
+                                    encoding.</div>
+                                <div class="step">Train Linear Regression and Random Forest models.</div>
+                                <div class="step">Compare MAE, RMSE, and R² scores.</div>
+                                <div class="step">Save the best model and expose it through a small API or Streamlit
+                                    form.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-item active">
+                                <button class="accordion-button"><span>Folder structure</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="folder-tree">house-price-prediction/
+                                        ├── data/
+                                        │ └── house_prices.csv
+                                        ├── models/
+                                        │ └── house_price_model.joblib
+                                        ├── notebooks/
+                                        │ └── exploration.ipynb
+                                        ├── src/
+                                        │ ├── preprocess.py
+                                        │ ├── train.py
+                                        │ └── predict.py
+                                        ├── app.py
+                                        ├── requirements.txt
+                                        └── README.md</div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>requirements.txt</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>pandas
+numpy
+scikit-learn
+joblib
+streamlit</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>src/train.py</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>from pathlib import Path
+import joblib
+import pandas as pd
+
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+DATA_PATH = Path("data/house_prices.csv")
+MODEL_PATH = Path("models/house_price_model.joblib")
+TARGET = "SalePrice"
+
+def main():
+    data = pd.read_csv(DATA_PATH)
+
+    selected_features = [
+        "GrLivArea",
+        "BedroomAbvGr",
+        "FullBath",
+        "OverallQual",
+        "Neighborhood"
+    ]
+
+    X = data[selected_features]
+    y = data[TARGET]
+
+    numeric_features = [
+        "GrLivArea",
+        "BedroomAbvGr",
+        "FullBath",
+        "OverallQual"
+    ]
+    categorical_features = ["Neighborhood"]
+
+    numeric_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="median"))
+    ])
+
+    categorical_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore"))
+    ])
+
+    preprocessor = ColumnTransformer([
+        ("numeric", numeric_pipeline, numeric_features),
+        ("categorical", categorical_pipeline, categorical_features)
+    ])
+
+    model = Pipeline([
+        ("preprocessor", preprocessor),
+        ("regressor", RandomForestRegressor(
+            n_estimators=200,
+            random_state=42
+        ))
+    ])
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
+
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
+
+    mae = mean_absolute_error(y_test, predictions)
+    rmse = mean_squared_error(y_test, predictions) ** 0.5
+    r2 = r2_score(y_test, predictions)
+
+    print(f"MAE: {mae:.2f}")
+    print(f"RMSE: {rmse:.2f}")
+    print(f"R²: {r2:.3f}")
+
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, MODEL_PATH)
+    print(f"Model saved to {MODEL_PATH}")
+
+if __name__ == "__main__":
+    main()</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>app.py</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>import joblib
+import pandas as pd
+import streamlit as st
+
+model = joblib.load("models/house_price_model.joblib")
+
+st.set_page_config(page_title="House Price Predictor")
+st.title("House Price Prediction")
+
+area = st.number_input("Living Area", min_value=200, value=1500)
+bedrooms = st.number_input("Bedrooms", min_value=1, value=3)
+bathrooms = st.number_input("Bathrooms", min_value=1, value=2)
+quality = st.slider("Overall Quality", 1, 10, 6)
+neighborhood = st.text_input("Neighborhood", value="NAmes")
+
+if st.button("Predict Price"):
+    sample = pd.DataFrame([{
+        "GrLivArea": area,
+        "BedroomAbvGr": bedrooms,
+        "FullBath": bathrooms,
+        "OverallQual": quality,
+        "Neighborhood": neighborhood
+    }])
+
+    prediction = model.predict(sample)[0]
+    st.success(f"Estimated price: ${prediction:,.2f}")</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT 2 -->
+                <article class="project" id="project2">
+                    <div class="project-header">
+                        <div class="project-title-row">
+                            <div>
+                                <span class="project-kicker">Project 02 · Classification</span>
+                                <h3>Telecom Customer Churn Prediction</h3>
+                                <p>Predict whether a customer may leave a telecom company and identify the main risk
+                                    factors.</p>
+                            </div>
+                            <span class="level">Beginner+</span>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="two-col">
+                            <div class="info-box">
+                                <h4>Problem statement</h4>
+                                <p>
+                                    Customer retention is less expensive than acquiring new customers.
+                                    Build a classification model that predicts churn and gives the business
+                                    a list of customers requiring retention offers.
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">Classification</span>
+                                    <span class="tag">Logistic Regression</span>
+                                    <span class="tag">Random Forest</span>
+                                    <span class="tag">Business Analytics</span>
+                                </div>
+                            </div>
+
+                            <div class="info-box dataset-card">
+                                <h4>Dataset</h4>
+                                <p>Use the IBM Telco Customer Churn dataset.</p>
+                                <a class="dataset-link"
+                                    href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn"
+                                    target="_blank" rel="noopener">Open dataset source ↗</a>
+                                <p><strong>Target column:</strong> Churn</p>
+                                <p><strong>Main metrics:</strong> Precision, Recall, F1-score, ROC-AUC</p>
+                            </div>
+                        </div>
+
+                        <div class="info-box" style="margin-top:18px;">
+                            <h4>Industry-ready features</h4>
+                            <ul>
+                                <li>Customer risk score</li>
+                                <li>High-risk customer table</li>
+                                <li>Feature importance chart</li>
+                                <li>Retention recommendation</li>
+                                <li>Monthly churn dashboard</li>
+                            </ul>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>Folder structure</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="folder-tree">customer-churn/
+                                        ├── data/
+                                        │ └── telco_churn.csv
+                                        ├── models/
+                                        │ └── churn_pipeline.joblib
+                                        ├── reports/
+                                        │ └── churn_report.csv
+                                        ├── src/
+                                        │ ├── train.py
+                                        │ └── create_report.py
+                                        ├── app.py
+                                        ├── requirements.txt
+                                        └── README.md</div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>src/train.py</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>from pathlib import Path
+import joblib
+import pandas as pd
+
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, roc_auc_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+DATA_PATH = Path("data/telco_churn.csv")
+MODEL_PATH = Path("models/churn_pipeline.joblib")
+
+def main():
+    data = pd.read_csv(DATA_PATH)
+
+    data["TotalCharges"] = pd.to_numeric(
+        data["TotalCharges"], errors="coerce"
+    )
+
+    features = [
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges",
+        "Contract",
+        "InternetService",
+        "PaymentMethod",
+        "TechSupport",
+        "OnlineSecurity"
+    ]
+
+    X = data[features]
+    y = data["Churn"].map({"Yes": 1, "No": 0})
+
+    numeric_features = ["tenure", "MonthlyCharges", "TotalCharges"]
+    categorical_features = [
+        "Contract",
+        "InternetService",
+        "PaymentMethod",
+        "TechSupport",
+        "OnlineSecurity"
+    ]
+
+    numeric_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler())
+    ])
+
+    categorical_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore"))
+    ])
+
+    preprocessor = ColumnTransformer([
+        ("numeric", numeric_pipeline, numeric_features),
+        ("categorical", categorical_pipeline, categorical_features)
+    ])
+
+    model = Pipeline([
+        ("preprocessor", preprocessor),
+        ("classifier", LogisticRegression(max_iter=1000))
+    ])
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y
+    )
+
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
+    probabilities = model.predict_proba(X_test)[:, 1]
+
+    print(classification_report(y_test, predictions))
+    print("ROC-AUC:", roc_auc_score(y_test, probabilities))
+
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, MODEL_PATH)
+
+if __name__ == "__main__":
+    main()</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button
+                                    class="accordion-button"><span>src/create_report.py</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>import joblib
+import pandas as pd
+
+data = pd.read_csv("data/telco_churn.csv")
+data["TotalCharges"] = pd.to_numeric(
+    data["TotalCharges"], errors="coerce"
+)
+
+features = [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "Contract",
+    "InternetService",
+    "PaymentMethod",
+    "TechSupport",
+    "OnlineSecurity"
+]
+
+model = joblib.load("models/churn_pipeline.joblib")
+
+data["churn_probability"] = model.predict_proba(
+    data[features]
+)[:, 1]
+
+data["risk_level"] = pd.cut(
+    data["churn_probability"],
+    bins=[0, 0.35, 0.70, 1.0],
+    labels=["Low", "Medium", "High"]
+)
+
+report = data[
+    ["customerID", "churn_probability", "risk_level"]
+].sort_values("churn_probability", ascending=False)
+
+report.to_csv("reports/churn_report.csv", index=False)
+print("Churn report created successfully.")</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT 3 -->
+                <article class="project" id="project3">
+                    <div class="project-header">
+                        <div class="project-title-row">
+                            <div>
+                                <span class="project-kicker">Project 03 · NLP</span>
+                                <h3>Email and SMS Spam Detection</h3>
+                                <p>Classify a message as spam or genuine using text preprocessing and machine-learning
+                                    algorithms.</p>
+                            </div>
+                            <span class="level">Beginner+</span>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="two-col">
+                            <div class="info-box">
+                                <h4>Problem statement</h4>
+                                <p>
+                                    Spam messages waste users' time and may contain fraud links. Build an NLP
+                                    model that converts message text into numerical features and predicts
+                                    whether the message is spam.
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">NLP</span>
+                                    <span class="tag">TF-IDF</span>
+                                    <span class="tag">Naive Bayes</span>
+                                    <span class="tag">Text Classification</span>
+                                </div>
+                            </div>
+
+                            <div class="info-box dataset-card">
+                                <h4>Dataset</h4>
+                                <p>Use the UCI SMS Spam Collection dataset.</p>
+                                <a class="dataset-link"
+                                    href="https://archive.ics.uci.edu/dataset/228/sms+spam+collection" target="_blank"
+                                    rel="noopener">Open dataset source ↗</a>
+                                <p><strong>Target:</strong> ham / spam</p>
+                                <p><strong>Main metrics:</strong> Precision, Recall, F1-score</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>Folder structure</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="folder-tree">spam-detector/
+                                        ├── data/
+                                        │ └── spam.csv
+                                        ├── models/
+                                        │ └── spam_model.joblib
+                                        ├── src/
+                                        │ └── train.py
+                                        ├── app.py
+                                        ├── requirements.txt
+                                        └── README.md</div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>src/train.py</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>from pathlib import Path
+import joblib
+import pandas as pd
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics import classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import Pipeline
+
+DATA_PATH = Path("data/spam.csv")
+MODEL_PATH = Path("models/spam_model.joblib")
+
+def main():
+    data = pd.read_csv(
+        DATA_PATH,
+        encoding="latin-1"
+    )
+
+    data = data.rename(columns={
+        "v1": "label",
+        "v2": "message"
+    })
+
+    data = data[["label", "message"]].dropna()
+    data["label"] = data["label"].map({
+        "ham": 0,
+        "spam": 1
+    })
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        data["message"],
+        data["label"],
+        test_size=0.2,
+        random_state=42,
+        stratify=data["label"]
+    )
+
+    model = Pipeline([
+        ("tfidf", TfidfVectorizer(
+            lowercase=True,
+            stop_words="english",
+            ngram_range=(1, 2),
+            max_features=12000
+        )),
+        ("classifier", MultinomialNB())
+    ])
+
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
+
+    print(classification_report(y_test, predictions))
+
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, MODEL_PATH)
+
+if __name__ == "__main__":
+    main()</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>app.py</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>import joblib
+import streamlit as st
+
+model = joblib.load("models/spam_model.joblib")
+
+st.title("Spam Message Detector")
+message = st.text_area("Enter an SMS or email message")
+
+if st.button("Check Message"):
+    if not message.strip():
+        st.warning("Please enter a message.")
+    else:
+        prediction = model.predict([message])[0]
+        probability = model.predict_proba([message])[0][1]
+
+        if prediction == 1:
+            st.error(f"Spam detected ({probability:.1%} confidence)")
+        else:
+            st.success(
+                f"Message looks genuine ({1 - probability:.1%} confidence)"
+            )</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT 4 -->
+                <article class="project" id="project4">
+                    <div class="project-header">
+                        <div class="project-title-row">
+                            <div>
+                                <span class="project-kicker">Project 04 · Clustering</span>
+                                <h3>Customer Segmentation using K-Means</h3>
+                                <p>Group customers into meaningful segments based on income and spending behaviour.</p>
+                            </div>
+                            <span class="level">Beginner</span>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="two-col">
+                            <div class="info-box">
+                                <h4>Problem statement</h4>
+                                <p>
+                                    Marketing teams should not send the same campaign to every customer.
+                                    Use unsupervised learning to divide customers into groups such as premium,
+                                    budget, regular, and low-engagement customers.
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">K-Means</span>
+                                    <span class="tag">Clustering</span>
+                                    <span class="tag">Scaling</span>
+                                    <span class="tag">Business Insights</span>
+                                </div>
+                            </div>
+
+                            <div class="info-box dataset-card">
+                                <h4>Dataset</h4>
+                                <p>Use the Mall Customer Segmentation dataset.</p>
+                                <a class="dataset-link"
+                                    href="https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python"
+                                    target="_blank" rel="noopener">Open dataset source ↗</a>
+                                <p><strong>Important columns:</strong> Annual Income, Spending Score</p>
+                                <p><strong>Evaluation:</strong> Elbow method and Silhouette score</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>Folder structure</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="folder-tree">customer-segmentation/
+                                        ├── data/
+                                        │ └── mall_customers.csv
+                                        ├── output/
+                                        │ ├── segmented_customers.csv
+                                        │ └── customer_segments.png
+                                        ├── src/
+                                        │ └── segment.py
+                                        ├── requirements.txt
+                                        └── README.md</div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>src/segment.py</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>from pathlib import Path
+import matplotlib.pyplot as plt
+import pandas as pd
+
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
+
+DATA_PATH = Path("data/mall_customers.csv")
+OUTPUT_DIR = Path("output")
+
+def main():
+    data = pd.read_csv(DATA_PATH)
+
+    features = data[
+        ["Annual Income (k$)", "Spending Score (1-100)"]
+    ]
+
+    scaler = StandardScaler()
+    scaled_features = scaler.fit_transform(features)
+
+    model = KMeans(
+        n_clusters=5,
+        random_state=42,
+        n_init=10
+    )
+
+    data["cluster"] = model.fit_predict(scaled_features)
+
+    score = silhouette_score(
+        scaled_features,
+        data["cluster"]
+    )
+    print(f"Silhouette score: {score:.3f}")
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    data.to_csv(
+        OUTPUT_DIR / "segmented_customers.csv",
+        index=False
+    )
+
+    plt.figure(figsize=(9, 6))
+
+    for cluster_number in sorted(data["cluster"].unique()):
+        cluster_data = data[data["cluster"] == cluster_number]
+
+        plt.scatter(
+            cluster_data["Annual Income (k$)"],
+            cluster_data["Spending Score (1-100)"],
+            label=f"Cluster {cluster_number}"
+        )
+
+    plt.xlabel("Annual Income")
+    plt.ylabel("Spending Score")
+    plt.title("Customer Segments")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(
+        OUTPUT_DIR / "customer_segments.png",
+        dpi=200
+    )
+    plt.show()
+
+if __name__ == "__main__":
+    main()</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>How to explain the
+                                        clusters</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>cluster_summary = data.groupby("cluster").agg({
+    "Annual Income (k$)": "mean",
+    "Spending Score (1-100)": "mean",
+    "CustomerID": "count"
+}).rename(columns={
+    "CustomerID": "customer_count"
+})
+
+print(cluster_summary)
+
+# Example business names:
+# Cluster 0 -> Premium Customers
+# Cluster 1 -> Budget Shoppers
+# Cluster 2 -> High Income, Low Spending
+# Cluster 3 -> Regular Customers
+# Cluster 4 -> Low Engagement Customers</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT 5 -->
+                <article class="project" id="project5">
+                    <div class="project-header">
+                        <div class="project-title-row">
+                            <div>
+                                <span class="project-kicker">Project 05 · End-to-End ML</span>
+                                <h3>Loan Approval Prediction API</h3>
+                                <p>Predict loan eligibility and deploy the trained model through a FastAPI backend.</p>
+                            </div>
+                            <span class="level">Beginner → Industry</span>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <div class="two-col">
+                            <div class="info-box">
+                                <h4>Problem statement</h4>
+                                <p>
+                                    Financial institutions need a faster preliminary screening system.
+                                    Build a model that predicts whether an application is likely to be
+                                    approved based on applicant income, credit history, loan amount,
+                                    education, and employment information.
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">FastAPI</span>
+                                    <span class="tag">Pydantic</span>
+                                    <span class="tag">Random Forest</span>
+                                    <span class="tag">REST API</span>
+                                    <span class="tag">Deployment</span>
+                                </div>
+                            </div>
+
+                            <div class="info-box dataset-card">
+                                <h4>Dataset</h4>
+                                <p>Use the Loan Prediction dataset available on Kaggle.</p>
+                                <a class="dataset-link"
+                                    href="https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset"
+                                    target="_blank" rel="noopener">Open dataset source ↗</a>
+                                <p><strong>Target column:</strong> Loan_Status</p>
+                                <p><strong>Main metrics:</strong> Recall, F1-score, ROC-AUC</p>
+                            </div>
+                        </div>
+
+                        <div class="info-box" style="margin-top:18px;">
+                            <h4>Important ethical note</h4>
+                            <p>
+                                This project is for learning only. A real lending system must include legal review,
+                                fairness testing, explainability, human approval, secure data handling, and protection
+                                against discrimination.
+                            </p>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>Folder structure</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="folder-tree">loan-approval-api/
+                                        ├── data/
+                                        │ └── loan_data.csv
+                                        ├── models/
+                                        │ └── loan_model.joblib
+                                        ├── src/
+                                        │ └── train.py
+                                        ├── main.py
+                                        ├── Dockerfile
+                                        ├── requirements.txt
+                                        └── README.md</div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>src/train.py</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>from pathlib import Path
+import joblib
+import pandas as pd
+
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.metrics import classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+DATA_PATH = Path("data/loan_data.csv")
+MODEL_PATH = Path("models/loan_model.joblib")
+
+def main():
+    data = pd.read_csv(DATA_PATH)
+
+    features = [
+        "Gender",
+        "Married",
+        "Dependents",
+        "Education",
+        "Self_Employed",
+        "ApplicantIncome",
+        "CoapplicantIncome",
+        "LoanAmount",
+        "Loan_Amount_Term",
+        "Credit_History",
+        "Property_Area"
+    ]
+
+    X = data[features]
+    y = data["Loan_Status"].map({"Y": 1, "N": 0})
+
+    numeric_features = [
+        "ApplicantIncome",
+        "CoapplicantIncome",
+        "LoanAmount",
+        "Loan_Amount_Term",
+        "Credit_History"
+    ]
+
+    categorical_features = [
+        "Gender",
+        "Married",
+        "Dependents",
+        "Education",
+        "Self_Employed",
+        "Property_Area"
+    ]
+
+    numeric_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler())
+    ])
+
+    categorical_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore"))
+    ])
+
+    preprocessor = ColumnTransformer([
+        ("numeric", numeric_pipeline, numeric_features),
+        ("categorical", categorical_pipeline, categorical_features)
+    ])
+
+    model = Pipeline([
+        ("preprocessor", preprocessor),
+        ("classifier", RandomForestClassifier(
+            n_estimators=250,
+            random_state=42,
+            class_weight="balanced"
+        ))
+    ])
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y
+    )
+
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
+
+    print(classification_report(y_test, predictions))
+
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, MODEL_PATH)
+
+if __name__ == "__main__":
+    main()</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>main.py — FastAPI</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>from typing import Literal
+
+import joblib
+import pandas as pd
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+app = FastAPI(
+    title="Loan Approval Prediction API",
+    version="1.0.0"
+)
+
+model = joblib.load("models/loan_model.joblib")
+
+class LoanApplication(BaseModel):
+    Gender: Literal["Male", "Female"]
+    Married: Literal["Yes", "No"]
+    Dependents: str
+    Education: Literal["Graduate", "Not Graduate"]
+    Self_Employed: Literal["Yes", "No"]
+    ApplicantIncome: float = Field(gt=0)
+    CoapplicantIncome: float = Field(ge=0)
+    LoanAmount: float = Field(gt=0)
+    Loan_Amount_Term: float = Field(gt=0)
+    Credit_History: float = Field(ge=0, le=1)
+    Property_Area: Literal["Urban", "Semiurban", "Rural"]
+
+@app.get("/")
+def home():
+    return {"message": "Loan Approval API is running"}
+
+@app.post("/predict")
+def predict(application: LoanApplication):
+    sample = pd.DataFrame([application.model_dump()])
+
+    prediction = int(model.predict(sample)[0])
+    probability = float(model.predict_proba(sample)[0][1])
+
+    return {
+        "approved": bool(prediction),
+        "approval_probability": round(probability, 4),
+        "message": (
+            "Likely eligible for review"
+            if prediction == 1
+            else "Needs manual review"
+        )
+    }</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>Dockerfile</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre>FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button class="accordion-button"><span>Run commands</span><span>+</span></button>
+                                <div class="accordion-content">
+                                    <div class="code-wrap">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre># Create virtual environment
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS or Linux
+source .venv/bin/activate
+
+# Install packages
+pip install pandas numpy scikit-learn joblib fastapi uvicorn
+
+# Train model
+python src/train.py
+
+# Run API
+uvicorn main:app --reload
+
+# Open API documentation
+http://127.0.0.1:8000/docs</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="checklist">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Professional Standards</span>
+                        <h2>Industry-ready project checklist</h2>
+                    </div>
+                    <p>Students should complete these items before adding a project to a resume or GitHub profile.</p>
+                </div>
+
+                <div class="checklist">
+                    <div class="check-item">
+                        <strong>Clear problem statement</strong>
+                        <p>Explain the business problem and the expected output.</p>
+                    </div>
+                    <div class="check-item">
+                        <strong>Data documentation</strong>
+                        <p>Describe dataset columns, source, size, and limitations.</p>
+                    </div>
+                    <div class="check-item">
+                        <strong>Reusable pipeline</strong>
+                        <p>Combine preprocessing and model steps to avoid inconsistency.</p>
+                    </div>
+                    <div class="check-item">
+                        <strong>Correct evaluation</strong>
+                        <p>Choose metrics suitable for regression, classification, or clustering.</p>
+                    </div>
+                    <div class="check-item">
+                        <strong>Error handling</strong>
+                        <p>Validate inputs and handle missing files or invalid values.</p>
+                    </div>
+                    <div class="check-item">
+                        <strong>README file</strong>
+                        <p>Add setup steps, screenshots, features, results, and future improvements.</p>
+                    </div>
+                    <div class="check-item">
+                        <strong>Version control</strong>
+                        <p>Use Git and write meaningful commit messages.</p>
+                    </div>
+                    <div class="check-item">
+                        <strong>Deployment</strong>
+                        <p>Deploy with Streamlit, FastAPI, Render, Railway, or another suitable service.</p>
+                    </div>
+                    <div class="check-item">
+                        <strong>Demo video</strong>
+                        <p>Record a two-minute explanation of the problem, model, and result.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Suggested Learning Path</span>
+                        <h2>Five-week student roadmap</h2>
+                    </div>
+                    <p>Complete one project each week, then improve the strongest project for your portfolio.</p>
+                </div>
+
+                <div class="roadmap">
+                    <div class="roadmap-card">
+                        <span>WEEK 01</span>
+                        <h4>Regression</h4>
+                        <p>Build House Price Prediction and understand MAE, RMSE, and R².</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <span>WEEK 02</span>
+                        <h4>Classification</h4>
+                        <p>Build Customer Churn Prediction and study precision, recall, and F1-score.</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <span>WEEK 03</span>
+                        <h4>NLP</h4>
+                        <p>Build Spam Detection with TF-IDF and Naive Bayes.</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <span>WEEK 04</span>
+                        <h4>Clustering</h4>
+                        <p>Build Customer Segmentation and explain every cluster.</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <span>WEEK 05</span>
+                        <h4>Deployment</h4>
+                        <p>Build and deploy the Loan Approval FastAPI application.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Interview Preparation</span>
+                        <h2>Questions students should answer</h2>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="info-box">
+                        <h4>Technical questions</h4>
+                        <ul>
+                            <li>Why did you select this model?</li>
+                            <li>How did you handle missing values?</li>
+                            <li>What is overfitting?</li>
+                            <li>Why is scaling required?</li>
+                            <li>Which evaluation metric did you use and why?</li>
+                            <li>How did you avoid data leakage?</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Project explanation questions</h4>
+                        <ul>
+                            <li>What real-world problem does your project solve?</li>
+                            <li>What were the major challenges?</li>
+                            <li>How would the project handle more users?</li>
+                            <li>What are its current limitations?</li>
+                            <li>What feature would you build next?</li>
+                            <li>What part did you personally implement?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Machine Learning Project Study Material</p>
+            <p><strong>Developed by Sufal Basak</strong></p>
+        </div>
+    </footer>
+
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("loader").classList.add("hidden");
+            }, 450);
+        });
+
+        const themeBtn = document.getElementById("themeBtn");
+        const savedTheme = localStorage.getItem("ml-project-theme");
+
+        if (savedTheme === "light") {
+            document.body.classList.add("light");
+            themeBtn.textContent = "🌙";
+        }
+
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light");
+            const isLight = document.body.classList.contains("light");
+            themeBtn.textContent = isLight ? "🌙" : "☀️";
+            localStorage.setItem("ml-project-theme", isLight ? "light" : "dark");
+        });
+
+        document.querySelectorAll(".accordion-button").forEach((button) => {
+            button.addEventListener("click", () => {
+                const item = button.parentElement;
+                const content = item.querySelector(".accordion-content");
+                item.classList.toggle("active");
+
+                if (item.classList.contains("active")) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    content.style.maxHeight = "0px";
+                }
+            });
+        });
+
+        document.querySelectorAll(".accordion-item.active .accordion-content").forEach((content) => {
+            content.style.maxHeight = content.scrollHeight + "px";
+        });
+
+        document.querySelectorAll(".copy-btn").forEach((button) => {
+            button.addEventListener("click", async () => {
+                const code = button.nextElementSibling.innerText;
+
+                try {
+                    await navigator.clipboard.writeText(code);
+                    const previousText = button.textContent;
+                    button.textContent = "Copied";
+                    setTimeout(() => button.textContent = previousText, 1200);
+                } catch (error) {
+                    button.textContent = "Select manually";
+                }
+            });
+        });
+
+        const progressLine = document.getElementById("progressLine");
+        const backTop = document.getElementById("backTop");
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progressLine.style.width = `${(scrollTop / totalHeight) * 100}%`;
+
+            if (scrollTop > 550) {
+                backTop.classList.add("show");
+            } else {
+                backTop.classList.remove("show");
+            }
+        });
+
+        backTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+</body>
+
+</html>

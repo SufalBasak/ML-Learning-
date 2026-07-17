@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Machine Learning Mastery — a complete beginner-to-advanced interactive study material." />
+    <title>Machine Learning Mastery</title>
+
+    <style>
+        :root {
+            --bg: #f6f8ff;
+            --surface: rgba(255, 255, 255, 0.82);
+            --surface-solid: #ffffff;
+            --text: #172033;
+            --muted: #667085;
+            --primary: #3157e8;
+            --primary-2: #6d4aff;
+            --accent: #16b3a3;
+            --border: rgba(72, 92, 145, 0.16);
+            --shadow: 0 18px 50px rgba(41, 56, 114, 0.12);
+            --code-bg: #111827;
+            --code-text: #e5edff;
+            --warning: #ffb020;
+            --danger: #e5484d;
+            --success: #18a957;
+            --sidebar-width: 300px;
+            --header-height: 68px;
+        }
+
+        body.dark {
+            --bg: #0b1020;
+            --surface: rgba(17, 24, 39, 0.78);
+            --surface-solid: #111827;
+            --text: #edf2ff;
+            --muted: #a4acc2;
+            --primary: #7d91ff;
+            --primary-2: #9b7cff;
+            --accent: #42d6c6;
+            --border: rgba(180, 194, 255, 0.14);
+            --shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+            --code-bg: #070b14;
+            --code-text: #e8efff;
+            --warning: #ffc454;
+            --danger: #ff6b72;
+            --success: #4bd17e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(77, 110, 255, 0.10), transparent 30%),
+                radial-gradient(circle at 90% 20%, rgba(124, 74, 255, 0.10), transparent 35%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            transition: background .25s ease, color .25s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        #progressBar {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-2), var(--accent));
+            box-shadow: 0 0 16px rgba(61, 87, 232, .55);
+        }
+
+        .topbar {
+            position: fixed;
+            top: 4px;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            z-index: 900;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            box-shadow: 0 10px 25px rgba(60, 87, 232, .25);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .home-link {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: var(--surface-solid);
+            border-radius: 12px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(30, 41, 90, .07);
+        }
+
+        .icon-btn,
+        .menu-btn {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: var(--surface-solid);
+            border-radius: 12px;
+            min-width: 42px;
+            height: 42px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(30, 41, 90, .07);
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: calc(var(--header-height) + 4px);
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            padding: 18px;
+            overflow-y: auto;
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            border-right: 1px solid var(--border);
+            z-index: 800;
+            transition: transform .25s ease;
+        }
+
+        .search-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            padding-bottom: 12px;
+            background: transparent;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: var(--surface-solid);
+            color: var(--text);
+            border-radius: 13px;
+            padding: 11px 13px;
+            outline: none;
+        }
+
+        .toc-title {
+            margin: 12px 0 8px;
+            font-size: .76rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 800;
+        }
+
+        .toc a {
+            display: block;
+            padding: 9px 10px;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: .92rem;
+            margin: 2px 0;
+            transition: .2s ease;
+        }
+
+        .toc a:hover,
+        .toc a.active {
+            background: rgba(76, 102, 245, .10);
+            color: var(--primary);
+            transform: translateX(3px);
+        }
+
+        main {
+            margin-left: var(--sidebar-width);
+            padding-top: calc(var(--header-height) + 4px);
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 42px));
+            margin: 0 auto;
+            padding: 36px 0 90px;
+        }
+
+        .hero {
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 36px;
+            align-items: center;
+            padding: 46px 0 64px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            padding: 7px 12px;
+            border-radius: 999px;
+            color: var(--primary);
+            background: rgba(49, 87, 232, .10);
+            border: 1px solid rgba(49, 87, 232, .18);
+            font-weight: 750;
+            font-size: .86rem;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            line-height: 1.22;
+            letter-spacing: -.025em;
+        }
+
+        h1 {
+            margin: 18px 0 16px;
+            font-size: clamp(2.6rem, 6vw, 5.2rem);
+            background: linear-gradient(120deg, var(--text), var(--primary), var(--primary-2));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.65rem);
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            margin-top: 30px;
+        }
+
+        h4 {
+            font-size: 1.02rem;
+            margin-top: 20px;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        .hero-sub {
+            font-size: 1.12rem;
+            max-width: 720px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-weight: 750;
+            background: var(--surface-solid);
+            color: var(--text);
+        }
+
+        .btn.primary {
+            color: #fff;
+            border-color: transparent;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            box-shadow: 0 14px 28px rgba(50, 83, 225, .25);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .stat {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .86rem;
+        }
+
+        .ml-visual {
+            position: relative;
+            min-height: 460px;
+            border: 1px solid var(--border);
+            background:
+                linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02)),
+                radial-gradient(circle at center, rgba(81, 107, 255, .18), transparent 58%);
+            border-radius: 34px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .node {
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            display: grid;
+            place-items: center;
+            border-radius: 24px;
+            color: #fff;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            box-shadow: 0 14px 36px rgba(61, 87, 232, .28);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .node.n1 {
+            left: 12%;
+            top: 18%;
+        }
+
+        .node.n2 {
+            right: 11%;
+            top: 22%;
+            animation-delay: .7s;
+        }
+
+        .node.n3 {
+            left: 19%;
+            bottom: 13%;
+            animation-delay: 1.2s;
+        }
+
+        .node.n4 {
+            right: 16%;
+            bottom: 14%;
+            animation-delay: 1.8s;
+        }
+
+        .brain {
+            position: absolute;
+            inset: 50% auto auto 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary-2), var(--accent));
+            box-shadow: 0 20px 48px rgba(67, 86, 208, .35);
+        }
+
+        .line {
+            position: absolute;
+            height: 2px;
+            transform-origin: left center;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            opacity: .6;
+        }
+
+        .l1 {
+            width: 150px;
+            left: 23%;
+            top: 30%;
+            transform: rotate(18deg);
+        }
+
+        .l2 {
+            width: 150px;
+            left: 51%;
+            top: 48%;
+            transform: rotate(-22deg);
+        }
+
+        .l3 {
+            width: 155px;
+            left: 25%;
+            top: 69%;
+            transform: rotate(-16deg);
+        }
+
+        .l4 {
+            width: 145px;
+            left: 51%;
+            top: 58%;
+            transform: rotate(20deg);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .chapter {
+            scroll-margin-top: 92px;
+            margin: 30px 0;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .chapter-head {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 26px;
+            cursor: pointer;
+            background: linear-gradient(135deg, rgba(67, 94, 235, .08), rgba(124, 74, 255, .05));
+        }
+
+        .chapter-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: .88rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .chapter-head h2 {
+            margin: 5px 0 0;
+        }
+
+        .chevron {
+            font-size: 1.35rem;
+            transition: transform .22s ease;
+        }
+
+        .chapter.collapsed .chevron {
+            transform: rotate(-90deg);
+        }
+
+        .chapter.collapsed .chapter-content {
+            display: none;
+        }
+
+        .chapter-content {
+            padding: 28px 28px 34px;
+        }
+
+        .grid-2,
+        .grid-3 {
+            display: grid;
+            gap: 16px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .card {
+            padding: 18px;
+            border-radius: 18px;
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+        }
+
+        .card h3,
+        .card h4 {
+            margin-top: 0;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .callout {
+            margin: 20px 0;
+            padding: 16px 18px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            background: rgba(49, 87, 232, .08);
+        }
+
+        .callout.tip {
+            border-left-color: var(--success);
+            background: rgba(24, 169, 87, .08);
+        }
+
+        .callout.warn {
+            border-left-color: var(--warning);
+            background: rgba(255, 176, 32, .10);
+        }
+
+        .callout.danger {
+            border-left-color: var(--danger);
+            background: rgba(229, 72, 77, .09);
+        }
+
+        .formula {
+            margin: 18px 0;
+            text-align: center;
+            padding: 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(49, 87, 232, .08), rgba(109, 74, 255, .08));
+            border: 1px solid var(--border);
+            font-family: Georgia, serif;
+            font-size: 1.15rem;
+        }
+
+        .flow {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 22px 0;
+        }
+
+        .flow-step {
+            min-width: 125px;
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            border-radius: 14px;
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            font-weight: 750;
+        }
+
+        .arrow {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .code-wrap {
+            position: relative;
+            margin: 18px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--code-bg);
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .code-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 13px;
+            color: #aab6d3;
+            background: rgba(255, 255, 255, .04);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            font-size: .82rem;
+        }
+
+        .copy-btn {
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(255, 255, 255, .06);
+            color: #e7edff;
+            border-radius: 8px;
+            padding: 5px 9px;
+            cursor: pointer;
+        }
+
+        pre {
+            margin: 0;
+            padding: 18px;
+            overflow-x: auto;
+            color: var(--code-text);
+            line-height: 1.65;
+            font-size: .9rem;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            overflow: hidden;
+            border-radius: 14px;
+            background: var(--surface-solid);
+        }
+
+        th,
+        td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--text);
+            background: rgba(49, 87, 232, .08);
+        }
+
+        td {
+            color: var(--muted);
+        }
+
+        .quiz {
+            border: 1px solid var(--border);
+            padding: 18px;
+            border-radius: 18px;
+            background: var(--surface-solid);
+            margin: 18px 0;
+        }
+
+        .quiz label {
+            display: block;
+            padding: 9px 11px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .quiz label:hover {
+            background: rgba(49, 87, 232, .07);
+        }
+
+        .quiz-result {
+            margin-top: 10px;
+            font-weight: 750;
+        }
+
+        .tag {
+            display: inline-flex;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: rgba(49, 87, 232, .10);
+            color: var(--primary);
+            font-size: .78rem;
+            font-weight: 750;
+            margin: 3px;
+        }
+
+        .roadmap {
+            display: grid;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .roadmap-item {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 16px;
+            align-items: start;
+            padding: 16px;
+            border: 1px solid var(--border);
+            background: var(--surface-solid);
+            border-radius: 16px;
+        }
+
+        .roadmap-time {
+            font-weight: 850;
+            color: var(--primary);
+        }
+
+        footer {
+            margin-left: var(--sidebar-width);
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            padding: 34px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        #backToTop {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 46px;
+            height: 46px;
+            border: 0;
+            border-radius: 14px;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            box-shadow: 0 12px 26px rgba(49, 87, 232, .28);
+            display: none;
+            z-index: 850;
+        }
+
+        .search-hidden {
+            display: none !important;
+        }
+
+        .highlight {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 980px) {
+            .menu-btn {
+                display: inline-grid;
+                place-items: center;
+            }
+
+            .sidebar {
+                transform: translateX(-105%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            main,
+            footer {
+                margin-left: 0;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .ml-visual {
+                min-height: 400px;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                padding: 0 12px;
+            }
+
+            .brand span:last-child {
+                display: none;
+            }
+
+            .container {
+                width: min(100% - 24px, 1120px);
+            }
+
+            .hero {
+                padding-top: 24px;
+            }
+
+            .stats,
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-head {
+                padding: 20px;
+            }
+
+            .chapter-content {
+                padding: 20px;
+            }
+
+            .roadmap-item {
+                grid-template-columns: 1fr;
+            }
+
+            .flow {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+                text-align: center;
+            }
+        }
+
+        @media print {
+
+            .topbar,
+            .sidebar,
+            #progressBar,
+            #backToTop,
+            .copy-btn,
+            .quiz button {
+                display: none !important;
+            }
+
+            main,
+            footer {
+                margin-left: 0;
+            }
+
+            body {
+                background: #fff;
+                color: #111;
+            }
+
+            .container {
+                width: 100%;
+                padding: 0;
+            }
+
+            .chapter {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .chapter-content {
+                display: block !important;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="progressBar"></div>
+
+    <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+        <a class="brand" href="#home">
+            <span class="brand-badge">ML</span>
+            <span>Machine Learning Mastery</span>
+        </a>
+        <div class="top-actions">
+            <a class="home-link" href="index.html">Home</a>
+            <button class="icon-btn" id="printBtn" title="Print or save as PDF">🖨</button>
+            <button class="icon-btn" id="themeBtn" title="Switch theme">🌙</button>
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Search topics..." aria-label="Search topics" />
+        </div>
+        <div class="toc-title">Table of Contents</div>
+        <nav class="toc" id="toc">
+            <a href="#home">Home</a>
+            <a href="#chapter-1">1. Introduction to ML</a>
+            <a href="#chapter-2">2. ML Workflow</a>
+            <a href="#chapter-3">3. Python for ML</a>
+            <a href="#chapter-4">4. Mathematics</a>
+            <a href="#chapter-5">5. Data Preprocessing</a>
+            <a href="#chapter-6">6. Exploratory Data Analysis</a>
+            <a href="#chapter-7">7. Supervised Learning</a>
+            <a href="#chapter-8">8. Regression</a>
+            <a href="#chapter-9">9. Classification</a>
+            <a href="#chapter-10">10. Unsupervised Learning</a>
+            <a href="#chapter-11">11. Model Evaluation</a>
+            <a href="#chapter-12">12. Hyperparameter Tuning</a>
+            <a href="#chapter-13">13. Feature Engineering</a>
+            <a href="#chapter-14">14. Deep Learning</a>
+            <a href="#chapter-15">15. Deployment</a>
+            <a href="#chapter-16">16. MLOps</a>
+            <a href="#chapter-17">17. Project Ideas</a>
+            <a href="#chapter-18">18. Interview Preparation</a>
+            <a href="#chapter-19">19. Cheat Sheet</a>
+            <a href="#chapter-20">20. Learning Roadmap</a>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="container">
+            <section class="hero" id="home">
+                <div>
+                    <span class="eyebrow">Beginner → Advanced</span>
+                    <h1>Machine Learning Mastery</h1>
+                    <p class="hero-sub">
+                        Learn Machine Learning from scratch with mathematics, Python, algorithms,
+                        real-world projects, deployment, and industry best practices.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn primary" href="#chapter-1">Start Learning</a>
+                        <button class="btn" onclick="window.print()">Save as PDF</button>
+                    </div>
+
+                    <div>
+                        <span class="tag">Python</span>
+                        <span class="tag">Scikit-learn</span>
+                        <span class="tag">Deep Learning</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">MLOps</span>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat"><strong>20 Chapters</strong><span>Structured learning path</span></div>
+                        <div class="stat"><strong>120+ Hours</strong><span>Estimated study time</span></div>
+                        <div class="stat"><strong>25+ Projects</strong><span>Practice and portfolio</span></div>
+                    </div>
+                </div>
+
+                <div class="ml-visual" aria-label="Machine learning illustration">
+                    <div class="line l1"></div>
+                    <div class="line l2"></div>
+                    <div class="line l3"></div>
+                    <div class="line l4"></div>
+                    <div class="node n1">Data</div>
+                    <div class="node n2">Train</div>
+                    <div class="node n3">Test</div>
+                    <div class="node n4">Deploy</div>
+                    <div class="brain">🧠</div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-1"
+                data-title="Introduction AI ML Deep Learning Data Science History Applications">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 01</div>
+                        <h2>Introduction to Machine Learning</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>What is Machine Learning?</h3>
+                    <p>
+                        Machine Learning is a branch of Artificial Intelligence that enables computers to learn patterns
+                        from data and make predictions or decisions without being explicitly programmed for every case.
+                    </p>
+
+                    <div class="callout">
+                        <strong>Simple definition:</strong> Instead of writing every rule manually, we provide examples
+                        and allow the algorithm to discover useful patterns.
+                    </div>
+
+                    <h3>Why do we need it?</h3>
+                    <p>
+                        Many real-world problems are too complex for fixed rules. Spam filters, recommendation systems,
+                        fraud detection, speech recognition, medical diagnosis, and demand forecasting involve large,
+                        changing datasets. Machine learning helps systems adapt as new data becomes available.
+                    </p>
+
+                    <h3>AI vs ML vs Deep Learning vs Data Science</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Area</th>
+                                <th>Meaning</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Artificial Intelligence</td>
+                                <td>Broad goal of creating intelligent systems.</td>
+                                <td>Planning, reasoning, robotics</td>
+                            </tr>
+                            <tr>
+                                <td>Machine Learning</td>
+                                <td>Systems learn from data.</td>
+                                <td>Spam detection</td>
+                            </tr>
+                            <tr>
+                                <td>Deep Learning</td>
+                                <td>ML using multi-layer neural networks.</td>
+                                <td>Image recognition</td>
+                            </tr>
+                            <tr>
+                                <td>Data Science</td>
+                                <td>Extracting insight from data using statistics, programming and domain knowledge.
+                                </td>
+                                <td>Business analytics</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Types of Machine Learning</h3>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h4>Supervised Learning</h4>
+                            <p>Uses labelled data. The correct output is known during training.</p>
+                            <p><strong>Examples:</strong> price prediction, disease classification.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Unsupervised Learning</h4>
+                            <p>Uses unlabelled data to discover hidden groups or structure.</p>
+                            <p><strong>Examples:</strong> customer segmentation, anomaly detection.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Reinforcement Learning</h4>
+                            <p>An agent learns through rewards and penalties while interacting with an environment.</p>
+                            <p><strong>Examples:</strong> games, robotics, resource allocation.</p>
+                        </div>
+                    </div>
+
+                    <h3>How does learning happen?</h3>
+                    <div class="flow">
+                        <div class="flow-step">Collect Data</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Choose Features</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Train Model</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Evaluate</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Predict</div>
+                    </div>
+
+                    <h3>Real-world example</h3>
+                    <p>
+                        A bank wants to identify fraudulent transactions. Historical transactions are labelled as
+                        “fraud” or “genuine.” A classification algorithm learns patterns involving transaction amount,
+                        time, device, country and customer behaviour. It can then estimate the fraud risk of new
+                        transactions.
+                    </p>
+
+                    <h3>First Python example</h3>
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — simple prediction</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code># Import a ready-made dataset and model
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+# Load flower measurements and species labels
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# Keep some data unseen for final testing
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42
+)
+
+# Create and train the classification model
+model = LogisticRegression(max_iter=300)
+model.fit(X_train, y_train)
+
+# Measure performance on unseen test data
+accuracy = model.score(X_test, y_test)
+print("Accuracy:", accuracy)</code></pre>
+                    </div>
+
+                    <h3>Advantages</h3>
+                    <ul>
+                        <li>Finds patterns in large datasets.</li>
+                        <li>Automates predictions and decisions.</li>
+                        <li>Improves when high-quality data increases.</li>
+                        <li>Supports personalization and forecasting.</li>
+                    </ul>
+
+                    <h3>Limitations</h3>
+                    <ul>
+                        <li>Models may reproduce bias present in data.</li>
+                        <li>High accuracy does not guarantee fairness or safety.</li>
+                        <li>Some models are difficult to interpret.</li>
+                        <li>Performance can degrade when real-world data changes.</li>
+                    </ul>
+
+                    <div class="quiz" data-answer="b">
+                        <strong>Mini Quiz:</strong>
+                        <p>Which learning type usually requires labelled examples?</p>
+                        <label><input type="radio" name="q1" value="a"> Unsupervised learning</label>
+                        <label><input type="radio" name="q1" value="b"> Supervised learning</label>
+                        <label><input type="radio" name="q1" value="c"> Clustering only</label>
+                        <button class="btn quiz-check">Check Answer</button>
+                        <div class="quiz-result"></div>
+                    </div>
+
+                    <h3>Summary</h3>
+                    <p>
+                        Machine learning uses data to build predictive or decision-making systems. The three major
+                        learning
+                        categories are supervised, unsupervised and reinforcement learning. A successful ML system needs
+                        useful data, a suitable algorithm, reliable evaluation and continuous monitoring.
+                    </p>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-2"
+                data-title="Machine Learning Workflow Data Collection Cleaning EDA Training Deployment Monitoring">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 02</div>
+                        <h2>Machine Learning Workflow</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>What is an ML workflow?</h3>
+                    <p>
+                        An ML workflow is the repeatable sequence used to convert a business problem and raw data into
+                        a deployed, monitored model.
+                    </p>
+
+                    <div class="flow">
+                        <div class="flow-step">Problem</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Collect</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Clean</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Explore</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Engineer</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Train</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Evaluate</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Deploy</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Monitor</div>
+                    </div>
+
+                    <h3>Step-by-step explanation</h3>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>1. Define the problem</h4>
+                            <p>Translate a business objective into a measurable ML task and define the success metric.
+                            </p>
+                        </div>
+                        <div class="card">
+                            <h4>2. Collect data</h4>
+                            <p>Gather relevant, legal and representative data from databases, files, sensors or APIs.
+                            </p>
+                        </div>
+                        <div class="card">
+                            <h4>3. Clean data</h4>
+                            <p>Handle missing values, duplicates, invalid records, outliers and inconsistent formats.
+                            </p>
+                        </div>
+                        <div class="card">
+                            <h4>4. Explore data</h4>
+                            <p>Use statistics and charts to understand distributions, relationships and possible bias.
+                            </p>
+                        </div>
+                        <div class="card">
+                            <h4>5. Engineer features</h4>
+                            <p>Create, transform or select useful inputs that help the model learn.</p>
+                        </div>
+                        <div class="card">
+                            <h4>6. Train models</h4>
+                            <p>Fit one or more candidate algorithms using training data.</p>
+                        </div>
+                        <div class="card">
+                            <h4>7. Evaluate</h4>
+                            <p>Measure generalization on unseen data using task-appropriate metrics.</p>
+                        </div>
+                        <div class="card">
+                            <h4>8. Deploy and monitor</h4>
+                            <p>Serve predictions, collect logs and watch latency, drift, errors and quality.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout warn">
+                        <strong>Important:</strong> Start with the problem and the metric, not with the algorithm.
+                        A technically impressive model that does not solve the actual problem has little value.
+                    </div>
+
+                    <h3>Training, validation and test data</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Split</th>
+                                <th>Purpose</th>
+                                <th>Typical use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Training</td>
+                                <td>Fit model parameters.</td>
+                                <td>60–80%</td>
+                            </tr>
+                            <tr>
+                                <td>Validation</td>
+                                <td>Select model and hyperparameters.</td>
+                                <td>10–20%</td>
+                            </tr>
+                            <tr>
+                                <td>Test</td>
+                                <td>Estimate final performance.</td>
+                                <td>10–20%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Data leakage</h3>
+                    <p>
+                        Data leakage occurs when information unavailable at prediction time influences training. It
+                        creates
+                        unrealistically high scores and poor real-world performance.
+                    </p>
+
+                    <div class="callout danger">
+                        Fit preprocessing steps only on the training data. Then apply the learned transformation to
+                        validation
+                        and test data.
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-3"
+                data-title="Python NumPy Pandas Matplotlib Seaborn Scikit-learn TensorFlow PyTorch OpenCV Plotly">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 03</div>
+                        <h2>Python for Machine Learning</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Why Python?</h3>
+                    <p>
+                        Python is readable, productive and supported by a large ecosystem for data analysis, modelling,
+                        visualization, deployment and automation.
+                    </p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Library</th>
+                                <th>Main purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>NumPy</td>
+                                <td>Fast numerical arrays and linear algebra.</td>
+                            </tr>
+                            <tr>
+                                <td>Pandas</td>
+                                <td>Tabular data cleaning and analysis.</td>
+                            </tr>
+                            <tr>
+                                <td>Matplotlib</td>
+                                <td>Core plotting library.</td>
+                            </tr>
+                            <tr>
+                                <td>Seaborn</td>
+                                <td>Statistical visualization.</td>
+                            </tr>
+                            <tr>
+                                <td>Scikit-learn</td>
+                                <td>Classical ML models and preprocessing.</td>
+                            </tr>
+                            <tr>
+                                <td>TensorFlow / PyTorch</td>
+                                <td>Deep learning.</td>
+                            </tr>
+                            <tr>
+                                <td>OpenCV</td>
+                                <td>Computer vision.</td>
+                            </tr>
+                            <tr>
+                                <td>Plotly</td>
+                                <td>Interactive visualizations.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>NumPy example</h3>
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — NumPy basics</span><button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>import numpy as np
+
+# Create a numerical array
+scores = np.array([72, 80, 91, 66, 88])
+
+# Calculate descriptive statistics
+print("Mean:", scores.mean())
+print("Maximum:", scores.max())
+print("Standard deviation:", scores.std())</code></pre>
+                    </div>
+
+                    <h3>Pandas example</h3>
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — Pandas basics</span><button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>import pandas as pd
+
+data = {
+    "name": ["Asha", "Ravi", "Nina"],
+    "hours": [3, 5, 4],
+    "score": [70, 88, 81]
+}
+
+df = pd.DataFrame(data)
+
+print(df.head())
+print(df.describe())
+print(df[df["score"] >= 80])</code></pre>
+                    </div>
+
+                    <h3>Scikit-learn pipeline</h3>
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — preprocessing and model pipeline</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code>from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipeline = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression())
+])
+
+pipeline.fit(X_train, y_train)
+predictions = pipeline.predict(X_test)</code></pre>
+                    </div>
+
+                    <div class="callout tip">
+                        Use pipelines to prevent leakage and keep preprocessing identical during training and
+                        prediction.
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-4"
+                data-title="Mathematics Linear Algebra Vectors Matrices Probability Statistics Calculus Gradient Optimization">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 04</div>
+                        <h2>Mathematics for Machine Learning</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Linear algebra</h3>
+                    <p>
+                        Features can be represented as vectors, datasets as matrices and model parameters as vectors or
+                        tensors.
+                        Matrix operations allow models to process many observations efficiently.
+                    </p>
+
+                    <div class="formula">Prediction: ŷ = wᵀx + b</div>
+                    <p>
+                        Here, <strong>x</strong> is the feature vector, <strong>w</strong> contains learned weights,
+                        <strong>b</strong> is the bias and <strong>ŷ</strong> is the prediction.
+                    </p>
+
+                    <h3>Probability and statistics</h3>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>Mean</h4>
+                            <p>Average value. Useful for central tendency.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Variance</h4>
+                            <p>Measures spread around the mean.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Probability</h4>
+                            <p>Represents uncertainty between 0 and 1.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Distribution</h4>
+                            <p>Describes how values are likely to occur.</p>
+                        </div>
+                    </div>
+
+                    <div class="formula">Mean: μ = (x₁ + x₂ + ... + xₙ) / n</div>
+                    <div class="formula">Variance: σ² = Σ(xᵢ − μ)² / n</div>
+
+                    <h3>Calculus and gradients</h3>
+                    <p>
+                        A gradient tells us how a loss function changes when model parameters change. Gradient descent
+                        repeatedly
+                        updates parameters in the direction that reduces loss.
+                    </p>
+
+                    <div class="formula">w ← w − η ∇L(w)</div>
+                    <p><strong>η</strong> is the learning rate and <strong>∇L(w)</strong> is the gradient of the loss.
+                    </p>
+
+                    <h3>Gradient descent intuition</h3>
+                    <div class="flow">
+                        <div class="flow-step">Initialize weights</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Calculate prediction</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Measure loss</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Compute gradient</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Update weights</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-5"
+                data-title="Data Preprocessing Missing Values Outliers Encoding Scaling Normalization Standardization Feature Selection">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 05</div>
+                        <h2>Data Preprocessing</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Why preprocessing matters</h3>
+                    <p>
+                        Real-world data can be incomplete, inconsistent, noisy or expressed in incompatible scales.
+                        Preprocessing transforms raw data into a reliable form for modelling.
+                    </p>
+
+                    <h3>Missing values</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>When useful</th>
+                                <th>Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Drop rows</td>
+                                <td>Very few records are missing.</td>
+                                <td>Loss of information.</td>
+                            </tr>
+                            <tr>
+                                <td>Mean/median</td>
+                                <td>Numeric columns.</td>
+                                <td>Can reduce natural variance.</td>
+                            </tr>
+                            <tr>
+                                <td>Mode</td>
+                                <td>Categorical columns.</td>
+                                <td>May overrepresent common category.</td>
+                            </tr>
+                            <tr>
+                                <td>Model-based imputation</td>
+                                <td>Complex relationships.</td>
+                                <td>More cost and complexity.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Scaling</h3>
+                    <p>
+                        Scaling is important for distance-based and gradient-based algorithms such as KNN, SVM, logistic
+                        regression and neural networks.
+                    </p>
+                    <div class="formula">Standardization: z = (x − μ) / σ</div>
+                    <div class="formula">Normalization: x' = (x − min) / (max − min)</div>
+
+                    <h3>Encoding categories</h3>
+                    <ul>
+                        <li><strong>Label encoding:</strong> assigns integers to categories.</li>
+                        <li><strong>One-hot encoding:</strong> creates a binary column for each category.</li>
+                        <li><strong>Target encoding:</strong> uses target statistics and must be applied carefully to
+                            avoid leakage.</li>
+                    </ul>
+
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — ColumnTransformer preprocessing</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code>from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+numeric_features = ["age", "income"]
+categorical_features = ["city", "job"]
+
+numeric_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+
+categorical_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(handle_unknown="ignore"))
+])
+
+preprocessor = ColumnTransformer([
+    ("numeric", numeric_pipeline, numeric_features),
+    ("categorical", categorical_pipeline, categorical_features)
+])</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-6"
+                data-title="Exploratory Data Analysis EDA Histogram Scatter Heatmap Correlation Boxplot Distribution Pairplot">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 06</div>
+                        <h2>Exploratory Data Analysis</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>What is EDA?</h3>
+                    <p>
+                        Exploratory Data Analysis uses summary statistics and visualizations to understand data quality,
+                        distributions, relationships, outliers and possible modelling challenges.
+                    </p>
+
+                    <div class="grid-3">
+                        <div class="card">
+                            <h4>Histogram</h4>
+                            <p>Shows the distribution of one numerical feature.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Scatter plot</h4>
+                            <p>Shows the relationship between two numerical features.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Boxplot</h4>
+                            <p>Shows median, quartiles and possible outliers.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Heatmap</h4>
+                            <p>Displays a matrix such as feature correlations.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Pairplot</h4>
+                            <p>Compares pairwise relationships across multiple features.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Count plot</h4>
+                            <p>Shows category frequency.</p>
+                        </div>
+                    </div>
+
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — basic EDA</span><button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("students.csv")
+
+print(df.info())
+print(df.describe(include="all"))
+print(df.isnull().sum())
+
+df["score"].hist(bins=10)
+plt.xlabel("Score")
+plt.ylabel("Frequency")
+plt.title("Score Distribution")
+plt.show()</code></pre>
+                    </div>
+
+                    <div class="callout tip">
+                        EDA should answer questions, not merely produce charts. Write one observation below every
+                        visualization.
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-7"
+                data-title="Supervised Learning Regression Classification Loss Bias Variance Overfitting Underfitting">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 07</div>
+                        <h2>Supervised Learning</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Regression and classification</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Output</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Regression</td>
+                                <td>Continuous numeric value</td>
+                                <td>Predict house price</td>
+                            </tr>
+                            <tr>
+                                <td>Classification</td>
+                                <td>Category or probability</td>
+                                <td>Predict spam or not spam</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Loss function</h3>
+                    <p>
+                        A loss function measures the error of a model during training. Learning attempts to reduce this
+                        loss.
+                    </p>
+
+                    <h3>Bias and variance</h3>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>High bias</h4>
+                            <p>The model is too simple and underfits.</p>
+                        </div>
+                        <div class="card">
+                            <h4>High variance</h4>
+                            <p>The model is too sensitive to training data and overfits.</p>
+                        </div>
+                    </div>
+
+                    <h3>Underfitting vs overfitting</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Condition</th>
+                                <th>Training score</th>
+                                <th>Test score</th>
+                                <th>Solution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Underfitting</td>
+                                <td>Low</td>
+                                <td>Low</td>
+                                <td>Use richer features or a more capable model.</td>
+                            </tr>
+                            <tr>
+                                <td>Good fit</td>
+                                <td>High</td>
+                                <td>High and similar</td>
+                                <td>Validate and monitor.</td>
+                            </tr>
+                            <tr>
+                                <td>Overfitting</td>
+                                <td>Very high</td>
+                                <td>Much lower</td>
+                                <td>Regularize, simplify, add data or cross-validate.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-8" data-title="Regression Linear Polynomial Ridge Lasso ElasticNet">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 08</div>
+                        <h2>Regression Algorithms</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Linear Regression</h3>
+                    <p>
+                        Linear regression models a target as a weighted sum of input features. It is interpretable and a
+                        useful
+                        baseline when relationships are approximately linear.
+                    </p>
+
+                    <div class="formula">ŷ = β₀ + β₁x₁ + β₂x₂ + ... + βₚxₚ</div>
+
+                    <h3>Regularized regression</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Penalty</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ridge</td>
+                                <td>L2</td>
+                                <td>Shrinks coefficients smoothly.</td>
+                            </tr>
+                            <tr>
+                                <td>Lasso</td>
+                                <td>L1</td>
+                                <td>Can set some coefficients to zero.</td>
+                            </tr>
+                            <tr>
+                                <td>ElasticNet</td>
+                                <td>L1 + L2</td>
+                                <td>Combines sparsity and stable shrinkage.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — house price regression</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code>from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+X = df[["area", "bedrooms", "age"]]
+y = df["price"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+mae = mean_absolute_error(y_test, predictions)
+
+print("MAE:", mae)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-9"
+                data-title="Classification Logistic Regression Decision Tree Random Forest Naive Bayes KNN SVM XGBoost LightGBM CatBoost">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 09</div>
+                        <h2>Classification Algorithms</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Strength</th>
+                                <th>Watch out for</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Logistic Regression</td>
+                                <td>Fast and interpretable.</td>
+                                <td>Limited non-linear flexibility.</td>
+                            </tr>
+                            <tr>
+                                <td>Decision Tree</td>
+                                <td>Easy to visualize and explain.</td>
+                                <td>Can overfit.</td>
+                            </tr>
+                            <tr>
+                                <td>Random Forest</td>
+                                <td>Strong baseline and robust.</td>
+                                <td>Larger and less interpretable.</td>
+                            </tr>
+                            <tr>
+                                <td>Naive Bayes</td>
+                                <td>Fast for text and sparse data.</td>
+                                <td>Strong independence assumption.</td>
+                            </tr>
+                            <tr>
+                                <td>KNN</td>
+                                <td>Simple and non-parametric.</td>
+                                <td>Slow prediction and scaling sensitive.</td>
+                            </tr>
+                            <tr>
+                                <td>SVM</td>
+                                <td>Effective in high dimensions.</td>
+                                <td>Can be expensive on large data.</td>
+                            </tr>
+                            <tr>
+                                <td>XGBoost/LightGBM/CatBoost</td>
+                                <td>Excellent for tabular data.</td>
+                                <td>Needs careful tuning.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Decision tree intuition</h3>
+                    <div class="flow">
+                        <div class="flow-step">Start with all records</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Choose best split</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Create branches</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Repeat</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Predict at leaf</div>
+                    </div>
+
+                    <h3>Random Forest</h3>
+                    <p>
+                        Random Forest trains many decision trees on different bootstrapped samples and random feature
+                        subsets.
+                        Their predictions are combined using voting or averaging.
+                    </p>
+
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — Random Forest classifier</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code>from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report
+
+model = RandomForestClassifier(
+    n_estimators=200,
+    max_depth=10,
+    random_state=42,
+    class_weight="balanced"
+)
+
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+print(classification_report(y_test, predictions))</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-10"
+                data-title="Unsupervised Learning K-Means Hierarchical DBSCAN PCA t-SNE UMAP Clustering Dimensionality Reduction">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 10</div>
+                        <h2>Unsupervised Learning</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>K-Means clustering</h3>
+                    <p>
+                        K-Means divides observations into K clusters by minimizing the distance between points and their
+                        assigned cluster centroids.
+                    </p>
+
+                    <div class="flow">
+                        <div class="flow-step">Choose K</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Initialize centroids</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Assign points</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Update centroids</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Repeat</div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Useful when</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>K-Means</td>
+                                <td>Clusters are compact and roughly spherical.</td>
+                            </tr>
+                            <tr>
+                                <td>Hierarchical</td>
+                                <td>You want a cluster tree and nested groups.</td>
+                            </tr>
+                            <tr>
+                                <td>DBSCAN</td>
+                                <td>You expect irregular shapes and noise.</td>
+                            </tr>
+                            <tr>
+                                <td>PCA</td>
+                                <td>You want linear dimensionality reduction.</td>
+                            </tr>
+                            <tr>
+                                <td>t-SNE / UMAP</td>
+                                <td>You want low-dimensional visualization of complex data.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — K-Means</span><button class="copy-btn">Copy</button></div>
+                        <pre><code>from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+features = df[["annual_income", "spending_score"]]
+
+scaled_features = StandardScaler().fit_transform(features)
+
+model = KMeans(n_clusters=4, random_state=42, n_init=10)
+df["cluster"] = model.fit_predict(scaled_features)
+
+print(df[["annual_income", "spending_score", "cluster"]].head())</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-11"
+                data-title="Model Evaluation Accuracy Precision Recall F1 ROC AUC Confusion Matrix MAE MSE RMSE R2">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 11</div>
+                        <h2>Model Evaluation</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Classification metrics</h3>
+                    <div class="formula">Accuracy = Correct predictions / Total predictions</div>
+                    <div class="formula">Precision = TP / (TP + FP)</div>
+                    <div class="formula">Recall = TP / (TP + FN)</div>
+                    <div class="formula">F1 = 2 × (Precision × Recall) / (Precision + Recall)</div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Prioritize when</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Precision</td>
+                                <td>False positives are expensive.</td>
+                            </tr>
+                            <tr>
+                                <td>Recall</td>
+                                <td>Missing a positive case is expensive.</td>
+                            </tr>
+                            <tr>
+                                <td>F1</td>
+                                <td>You need a balance of precision and recall.</td>
+                            </tr>
+                            <tr>
+                                <td>ROC-AUC</td>
+                                <td>You want ranking quality across thresholds.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Regression metrics</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Meaning</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>MAE</td>
+                                <td>Average absolute error; easy to interpret.</td>
+                            </tr>
+                            <tr>
+                                <td>MSE</td>
+                                <td>Squares errors and strongly penalizes large mistakes.</td>
+                            </tr>
+                            <tr>
+                                <td>RMSE</td>
+                                <td>Square root of MSE, expressed in target units.</td>
+                            </tr>
+                            <tr>
+                                <td>R²</td>
+                                <td>Fraction of target variance explained by the model.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="callout warn">
+                        Accuracy can be misleading on imbalanced datasets. A model predicting only the majority class
+                        may
+                        appear accurate while completely failing to detect rare cases.
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-12"
+                data-title="Hyperparameter Tuning Grid Search Random Search Bayesian Optimization Optuna Cross Validation">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 12</div>
+                        <h2>Hyperparameter Tuning and Cross-Validation</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Parameter vs hyperparameter</h3>
+                    <p>
+                        Parameters are learned from data, while hyperparameters are chosen before training and control
+                        model
+                        behaviour, such as tree depth, regularization strength or learning rate.
+                    </p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>How it searches</th>
+                                <th>Use case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Grid Search</td>
+                                <td>Tries every defined combination.</td>
+                                <td>Small search spaces.</td>
+                            </tr>
+                            <tr>
+                                <td>Random Search</td>
+                                <td>Samples random combinations.</td>
+                                <td>Large spaces and limited budget.</td>
+                            </tr>
+                            <tr>
+                                <td>Bayesian Optimization</td>
+                                <td>Uses past trials to choose promising values.</td>
+                                <td>Expensive experiments.</td>
+                            </tr>
+                            <tr>
+                                <td>Optuna</td>
+                                <td>Modern optimization with pruning.</td>
+                                <td>Flexible production experiments.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — RandomizedSearchCV</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code>from sklearn.model_selection import RandomizedSearchCV
+from sklearn.ensemble import RandomForestClassifier
+
+parameter_space = {
+    "n_estimators": [100, 200, 300, 500],
+    "max_depth": [None, 5, 10, 20],
+    "min_samples_split": [2, 5, 10]
+}
+
+search = RandomizedSearchCV(
+    estimator=RandomForestClassifier(random_state=42),
+    param_distributions=parameter_space,
+    n_iter=10,
+    cv=5,
+    scoring="f1",
+    random_state=42
+)
+
+search.fit(X_train, y_train)
+
+print(search.best_params_)
+print(search.best_score_)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-13"
+                data-title="Feature Engineering Label Encoding One Hot Target Encoding Polynomial Features Scaling Selection">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 13</div>
+                        <h2>Feature Engineering</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>What is feature engineering?</h3>
+                    <p>
+                        Feature engineering creates meaningful model inputs from raw data. Strong features can improve
+                        simple
+                        models more than complicated algorithms applied to weak data.
+                    </p>
+
+                    <h3>Examples</h3>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>Date features</h4>
+                            <p>Extract day, month, weekday, season or time since an event.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Ratios</h4>
+                            <p>Create income-per-person, clicks-per-view or debt-to-income.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Text features</h4>
+                            <p>Length, word count, TF-IDF, embeddings or sentiment.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Aggregations</h4>
+                            <p>Average spend, maximum delay, purchase frequency or rolling totals.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout danger">
+                        Do not create features from future information. Feature availability at inference time must
+                        match
+                        feature availability during training.
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-14"
+                data-title="Deep Learning Neural Networks Activation Loss Optimizers CNN RNN LSTM GRU Attention Transformers">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 14</div>
+                        <h2>Deep Learning</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Neural network structure</h3>
+                    <div class="flow">
+                        <div class="flow-step">Input Layer</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Hidden Layer 1</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Hidden Layer 2</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Output Layer</div>
+                    </div>
+
+                    <p>
+                        Each neuron computes a weighted sum, adds a bias and applies an activation function. Training
+                        adjusts
+                        weights using backpropagation and an optimizer.
+                    </p>
+
+                    <div class="formula">Neuron output: a = f(wᵀx + b)</div>
+
+                    <h3>Activation functions</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activation</th>
+                                <th>Common use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ReLU</td>
+                                <td>Hidden layers in many networks.</td>
+                            </tr>
+                            <tr>
+                                <td>Sigmoid</td>
+                                <td>Binary probability output.</td>
+                            </tr>
+                            <tr>
+                                <td>Softmax</td>
+                                <td>Multi-class probability output.</td>
+                            </tr>
+                            <tr>
+                                <td>Tanh</td>
+                                <td>Centered activation, sometimes used in recurrent networks.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Architectures</h3>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h4>CNN</h4>
+                            <p>Processes spatial patterns in images and grids using convolution filters.</p>
+                        </div>
+                        <div class="card">
+                            <h4>RNN / LSTM / GRU</h4>
+                            <p>Processes sequences and retains information across time steps.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Transformer</h4>
+                            <p>Uses attention to model relationships across tokens efficiently.</p>
+                        </div>
+                    </div>
+
+                    <h3>Transformer intuition</h3>
+                    <div class="flow">
+                        <div class="flow-step">Tokens</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Embeddings</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Self-Attention</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Feed Forward</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Prediction</div>
+                    </div>
+
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — TensorFlow neural network</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code>from tensorflow import keras
+
+model = keras.Sequential([
+    keras.layers.Input(shape=(20,)),
+    keras.layers.Dense(64, activation="relu"),
+    keras.layers.Dropout(0.30),
+    keras.layers.Dense(32, activation="relu"),
+    keras.layers.Dense(1, activation="sigmoid")
+])
+
+model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+model.fit(
+    X_train,
+    y_train,
+    validation_split=0.20,
+    epochs=20,
+    batch_size=32
+)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-15"
+                data-title="Deployment Flask FastAPI Docker REST API Pickle Joblib ONNX Serialization">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 15</div>
+                        <h2>Model Deployment</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Deployment workflow</h3>
+                    <div class="flow">
+                        <div class="flow-step">Train</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Serialize</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Build API</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Containerize</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Deploy</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Monitor</div>
+                    </div>
+
+                    <h3>Model serialization</h3>
+                    <p>
+                        Serialization saves a trained model so that another application can load it without retraining.
+                        Common formats include Pickle, Joblib, native framework formats and ONNX.
+                    </p>
+
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — save and load a model</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code>import joblib
+
+# Save the complete pipeline
+joblib.dump(pipeline, "model.joblib")
+
+# Load it in the inference service
+loaded_model = joblib.load("model.joblib")
+
+prediction = loaded_model.predict([[35, 65000]])
+print(prediction)</code></pre>
+                    </div>
+
+                    <h3>FastAPI inference endpoint</h3>
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Python — FastAPI model API</span><button
+                                class="copy-btn">Copy</button></div>
+                        <pre><code>from fastapi import FastAPI
+from pydantic import BaseModel
+import joblib
+
+app = FastAPI(title="Prediction API")
+model = joblib.load("model.joblib")
+
+class Customer(BaseModel):
+    age: int
+    income: float
+
+@app.post("/predict")
+def predict(customer: Customer):
+    features = [[customer.age, customer.income]]
+    prediction = model.predict(features)[0]
+
+    return {
+        "prediction": int(prediction)
+    }</code></pre>
+                    </div>
+
+                    <h3>Dockerfile</h3>
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Dockerfile</span><button class="copy-btn">Copy</button></div>
+                        <pre><code>FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-16"
+                data-title="MLOps CI CD Docker GitHub Actions MLflow DVC Kubeflow Monitoring Retraining Model Drift Data Drift">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 16</div>
+                        <h2>MLOps</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>What is MLOps?</h3>
+                    <p>
+                        MLOps applies software engineering and DevOps principles to the machine learning lifecycle. It
+                        improves
+                        reproducibility, collaboration, testing, deployment, monitoring and controlled retraining.
+                    </p>
+
+                    <h3>MLOps pipeline</h3>
+                    <div class="flow">
+                        <div class="flow-step">Version Data</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Train</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Track Experiments</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Validate</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Deploy</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Monitor</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Retrain</div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tool / concept</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Git</td>
+                                <td>Version code and configuration.</td>
+                            </tr>
+                            <tr>
+                                <td>DVC</td>
+                                <td>Version data and ML pipelines.</td>
+                            </tr>
+                            <tr>
+                                <td>MLflow</td>
+                                <td>Track experiments, metrics, parameters and models.</td>
+                            </tr>
+                            <tr>
+                                <td>Docker</td>
+                                <td>Create reproducible runtime environments.</td>
+                            </tr>
+                            <tr>
+                                <td>GitHub Actions</td>
+                                <td>Automate testing, building and deployment.</td>
+                            </tr>
+                            <tr>
+                                <td>Kubeflow</td>
+                                <td>Run ML workflows on Kubernetes.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Model drift and data drift</h3>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>Data drift</h4>
+                            <p>The distribution of input features changes.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Concept drift</h4>
+                            <p>The relationship between inputs and target changes.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout tip">
+                        Monitor both technical metrics such as latency and errors, and ML metrics such as feature drift,
+                        prediction distribution and delayed ground-truth performance.
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-17"
+                data-title="Projects House Price Spam Sentiment Churn Loan Disease Recommendation Image Chatbot Face Resume Fraud">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 17</div>
+                        <h2>Project Ideas</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Beginner projects</h3>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h4>House Price Prediction</h4>
+                            <p>Regression, preprocessing, MAE/RMSE and FastAPI deployment.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Spam Detection</h4>
+                            <p>TF-IDF, Naive Bayes or logistic regression and F1 score.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Loan Approval</h4>
+                            <p>Classification, missing values, fairness and explainability.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Student Score Prediction</h4>
+                            <p>Regression and feature importance.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Customer Segmentation</h4>
+                            <p>K-Means, scaling and cluster profiles.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Movie Recommendation</h4>
+                            <p>Similarity, collaborative filtering and ranking.</p>
+                        </div>
+                    </div>
+
+                    <h3>Intermediate projects</h3>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h4>Customer Churn</h4>
+                            <p>Imbalanced classification, threshold tuning and business value.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Sentiment Analysis</h4>
+                            <p>Text preprocessing, embeddings and deployment.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Fraud Detection</h4>
+                            <p>Anomaly detection, precision-recall and cost-sensitive learning.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Disease Risk Prediction</h4>
+                            <p>Recall, calibration, privacy and interpretability.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Resume Screening</h4>
+                            <p>NLP ranking, bias testing and recruiter dashboard.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Sales Forecasting</h4>
+                            <p>Time-series validation, seasonality and monitoring.</p>
+                        </div>
+                    </div>
+
+                    <h3>Advanced projects</h3>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h4>Image Classifier</h4>
+                            <p>CNN, augmentation, transfer learning and model serving.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Document Q&A</h4>
+                            <p>Embeddings, vector search, retrieval and language models.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Face Recognition</h4>
+                            <p>Embeddings, similarity thresholds, consent and privacy.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Real-time Recommendation</h4>
+                            <p>Event streaming, feature store and low-latency ranking.</p>
+                        </div>
+                        <div class="card">
+                            <h4>ML Monitoring Platform</h4>
+                            <p>Drift, latency, alerts, dashboards and retraining triggers.</p>
+                        </div>
+                        <div class="card">
+                            <h4>End-to-End MLOps System</h4>
+                            <p>DVC, MLflow, CI/CD, Docker, API and cloud deployment.</p>
+                        </div>
+                    </div>
+
+                    <h3>Recommended project documentation</h3>
+                    <ol>
+                        <li>Problem statement and business goal.</li>
+                        <li>Dataset source, schema and limitations.</li>
+                        <li>EDA findings and preprocessing decisions.</li>
+                        <li>Baseline and candidate models.</li>
+                        <li>Evaluation metrics and error analysis.</li>
+                        <li>API and deployment architecture.</li>
+                        <li>Monitoring and future improvements.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-18" data-title="Interview Questions Coding Scenario MCQ Answers">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 18</div>
+                        <h2>Interview Preparation</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Core interview questions</h3>
+                    <ol>
+                        <li>What is the difference between a parameter and a hyperparameter?</li>
+                        <li>How do bias and variance affect model performance?</li>
+                        <li>Why is cross-validation useful?</li>
+                        <li>What is data leakage?</li>
+                        <li>When would you prioritize recall over precision?</li>
+                        <li>How does regularization reduce overfitting?</li>
+                        <li>What is the difference between bagging and boosting?</li>
+                        <li>Why should preprocessing be included in a pipeline?</li>
+                        <li>What causes model drift?</li>
+                        <li>How would you monitor a production model?</li>
+                    </ol>
+
+                    <h3>Scenario question</h3>
+                    <div class="card">
+                        <h4>A fraud model has 99% accuracy but detects almost no fraud. What is wrong?</h4>
+                        <p>
+                            Fraud is probably rare, so accuracy is dominated by genuine transactions. Examine the
+                            confusion matrix,
+                            precision, recall and PR-AUC. Consider class weights, resampling, anomaly detection and
+                            threshold tuning.
+                        </p>
+                    </div>
+
+                    <h3>Coding practice</h3>
+                    <ul>
+                        <li>Implement train/test splitting without a library.</li>
+                        <li>Calculate precision, recall and F1 from TP, FP and FN.</li>
+                        <li>Write a function for min-max normalization.</li>
+                        <li>Build a preprocessing and classification pipeline.</li>
+                        <li>Create a FastAPI endpoint that loads a saved model.</li>
+                    </ul>
+
+                    <div class="quiz" data-answer="c">
+                        <strong>Mini Quiz:</strong>
+                        <p>Which metric is usually most important when missing a positive case is very costly?</p>
+                        <label><input type="radio" name="q2" value="a"> Accuracy</label>
+                        <label><input type="radio" name="q2" value="b"> Precision</label>
+                        <label><input type="radio" name="q2" value="c"> Recall</label>
+                        <button class="btn quiz-check">Check Answer</button>
+                        <div class="quiz-result"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-19"
+                data-title="Cheat Sheet Commands Formulas Metrics Algorithms Libraries">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 19</div>
+                        <h2>Machine Learning Cheat Sheet</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <h3>Common commands</h3>
+                    <div class="code-wrap">
+                        <div class="code-top"><span>Terminal</span><button class="copy-btn">Copy</button></div>
+                        <pre><code>python -m venv .venv
+source .venv/bin/activate
+pip install numpy pandas matplotlib scikit-learn
+pip freeze > requirements.txt
+uvicorn main:app --reload
+docker build -t ml-api .
+docker run -p 8000:8000 ml-api</code></pre>
+                    </div>
+
+                    <h3>Algorithm selection</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Problem</th>
+                                <th>Good starting models</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tabular regression</td>
+                                <td>Linear Regression, Random Forest, Gradient Boosting</td>
+                            </tr>
+                            <tr>
+                                <td>Tabular classification</td>
+                                <td>Logistic Regression, Random Forest, CatBoost</td>
+                            </tr>
+                            <tr>
+                                <td>Text classification</td>
+                                <td>TF-IDF + Logistic Regression, Transformer</td>
+                            </tr>
+                            <tr>
+                                <td>Image classification</td>
+                                <td>Transfer-learning CNN</td>
+                            </tr>
+                            <tr>
+                                <td>Clustering</td>
+                                <td>K-Means, DBSCAN, Hierarchical</td>
+                            </tr>
+                            <tr>
+                                <td>Time series</td>
+                                <td>Naive baseline, tree models with lag features, forecasting models</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Production checklist</h3>
+                    <ul>
+                        <li>Version code, data, features and models.</li>
+                        <li>Use a repeatable preprocessing pipeline.</li>
+                        <li>Validate input schema and ranges.</li>
+                        <li>Log requests safely without exposing sensitive data.</li>
+                        <li>Monitor latency, errors, drift and quality.</li>
+                        <li>Prepare rollback and retraining procedures.</li>
+                        <li>Test fairness, security and failure cases.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="chapter" id="chapter-20"
+                data-title="Learning Roadmap 30 60 90 180 Days Professional ML Engineer">
+                <div class="chapter-head">
+                    <div>
+                        <div class="chapter-number">Chapter 20</div>
+                        <h2>Learning Roadmap</h2>
+                    </div>
+                    <span class="chevron">⌄</span>
+                </div>
+                <div class="chapter-content">
+                    <div class="roadmap">
+                        <div class="roadmap-item">
+                            <div class="roadmap-time">First 30 Days</div>
+                            <div>
+                                <strong>Foundations</strong>
+                                <p>Python, NumPy, Pandas, statistics, data cleaning, visualization and basic linear
+                                    regression.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-time">Days 31–60</div>
+                            <div>
+                                <strong>Core ML</strong>
+                                <p>Classification, trees, Random Forest, SVM, clustering, feature engineering and
+                                    evaluation.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-time">Days 61–90</div>
+                            <div>
+                                <strong>Projects and Deployment</strong>
+                                <p>Build three projects, create FastAPI services, use Git, Docker and cloud deployment.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-time">Days 91–180</div>
+                            <div>
+                                <strong>Advanced and MLOps</strong>
+                                <p>Deep learning, experiment tracking, data versioning, CI/CD, monitoring and one
+                                    end-to-end capstone.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Professional ML Engineer path</h3>
+                    <div class="flow">
+                        <div class="flow-step">Python + SQL</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Math + Statistics</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Classical ML</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">Projects</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">APIs + Docker</div>
+                        <div class="arrow">→</div>
+                        <div class="flow-step">MLOps + Cloud</div>
+                    </div>
+
+                    <div class="callout tip">
+                        Build while learning. A good portfolio contains clear problem statements, reproducible code,
+                        meaningful evaluation, deployed demos and honest discussion of limitations.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <strong>Developed By Sufal Basak</strong><br />
+        Machine Learning Mastery · Version 1.0<br />
+        © 2026 All Rights Reserved
+    </footer>
+
+    <button id="backToTop" title="Back to top">↑</button>
+
+    <script>
+        const body = document.body;
+        const themeBtn = document.getElementById("themeBtn");
+        const menuBtn = document.getElementById("menuBtn");
+        const sidebar = document.getElementById("sidebar");
+        const searchInput = document.getElementById("searchInput");
+        const progressBar = document.getElementById("progressBar");
+        const backToTop = document.getElementById("backToTop");
+        const printBtn = document.getElementById("printBtn");
+        const chapters = [...document.querySelectorAll(".chapter")];
+        const tocLinks = [...document.querySelectorAll(".toc a")];
+
+        const savedTheme = localStorage.getItem("ml-theme");
+        if (savedTheme === "dark") {
+            body.classList.add("dark");
+            themeBtn.textContent = "☀️";
+        }
+
+        themeBtn.addEventListener("click", () => {
+            body.classList.toggle("dark");
+            const isDark = body.classList.contains("dark");
+            themeBtn.textContent = isDark ? "☀️" : "🌙";
+            localStorage.setItem("ml-theme", isDark ? "dark" : "light");
+        });
+
+        menuBtn.addEventListener("click", () => {
+            sidebar.classList.toggle("open");
+        });
+
+        document.addEventListener("click", (event) => {
+            if (window.innerWidth <= 980 &&
+                !sidebar.contains(event.target) &&
+                !menuBtn.contains(event.target)) {
+                sidebar.classList.remove("open");
+            }
+        });
+
+        document.querySelectorAll(".chapter-head").forEach((head) => {
+            head.addEventListener("click", () => {
+                head.parentElement.classList.toggle("collapsed");
+            });
+        });
+
+        document.querySelectorAll(".copy-btn").forEach((button) => {
+            button.addEventListener("click", async () => {
+                const code = button.closest(".code-wrap").querySelector("code").innerText;
+                try {
+                    await navigator.clipboard.writeText(code);
+                    const original = button.textContent;
+                    button.textContent = "Copied";
+                    setTimeout(() => button.textContent = original, 1200);
+                } catch {
+                    button.textContent = "Select & copy";
+                }
+            });
+        });
+
+        document.querySelectorAll(".quiz-check").forEach((button) => {
+            button.addEventListener("click", () => {
+                const quiz = button.closest(".quiz");
+                const selected = quiz.querySelector("input[type='radio']:checked");
+                const result = quiz.querySelector(".quiz-result");
+
+                if (!selected) {
+                    result.textContent = "Please select an answer.";
+                    result.style.color = "var(--warning)";
+                    return;
+                }
+
+                if (selected.value === quiz.dataset.answer) {
+                    result.textContent = "Correct! Well done.";
+                    result.style.color = "var(--success)";
+                } else {
+                    result.textContent = "Not correct. Review the topic and try again.";
+                    result.style.color = "var(--danger)";
+                }
+            });
+        });
+
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.trim().toLowerCase();
+
+            chapters.forEach((chapter) => {
+                const searchable = (
+                    chapter.dataset.title + " " + chapter.innerText
+                ).toLowerCase();
+
+                const match = !query || searchable.includes(query);
+                chapter.classList.toggle("search-hidden", !match);
+
+                if (match && query) {
+                    chapter.classList.remove("collapsed");
+                }
+            });
+        });
+
+        printBtn.addEventListener("click", () => window.print());
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            progressBar.style.width = progress + "%";
+
+            backToTop.style.display = scrollTop > 500 ? "block" : "none";
+
+            let current = "home";
+            document.querySelectorAll("section[id]").forEach((section) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 130) current = section.id;
+            });
+
+            tocLinks.forEach((link) => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + current
+                );
+            });
+        });
+
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        tocLinks.forEach((link) => {
+            link.addEventListener("click", () => sidebar.classList.remove("open"));
+        });
+    </script>
+</body>
+
+</html>
